@@ -45,8 +45,25 @@ olist-business-case/
 │   ├── 04_review_score_drivers.sql
 │   └── 05_customer_segments.sql
 └── deck/
-    └── findings_deck.pptx       # 10-slide insight-led findings deck
+    ├── findings_deck.pptx       # 10-slide insight-led findings deck
+    └── dashboard.html           # interactive HTML dashboard (see below)
 ```
+
+## Interactive dashboard
+
+`deck/dashboard.html` is a self-contained, offline-capable dashboard built
+on the same corrected mart data: 6 KPI cards, 6 charts (seller revenue by
+tier, at-risk vs. healthy sellers, late delivery by state, review score
+impact, RFM segment spend, order frequency), and a sortable/filterable
+detail table over all 3,095 sellers. No server, build step, or install
+required — download the file and open it in any browser.
+
+Built as an HTML dashboard rather than a Tableau workbook deliberately:
+Tableau requires a licensed desktop app to author or view (`.twbx` isn't
+renderable or verifiable in a sandboxed/CI environment), where this is one
+file, viewable by anyone, and publishable via GitHub Pages. See the repo's
+git history for the note on why Tableau was considered and set aside for
+this particular deliverable.
 
 Every SQL file opens with the business question it answers and a comment
 documenting the actual result, so the analysis is auditable without
