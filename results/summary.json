@@ -1,0 +1,320 @@
+{
+ "kpis": {
+  "gmv": 15843553.24,
+  "orders": 99441,
+  "late": 6.77,
+  "review_gap": 2.02,
+  "top5": 52.39,
+  "insufficient_pct": 42.94
+ },
+ "insights": {
+  "tier": "Gold (304 sellers) brings more revenue than platinum (50). The top 5% of sellers bring 52.39% of GMV, the top 20% 82.06%.",
+  "risk": "111 at-risk sellers (3.11% of revenue) run 23.55% late vs 6.35% for healthy ones. 1,329 sellers (42.94%) have too few deliveries to judge.",
+  "activation": "42.94% of sellers have fewer than 5 deliveries, and not only newcomers: 33.8% of sellers who joined before 2018 didn't either. The 210 sellers with 100+ deliveries bring 52.1% of revenue.",
+  "state": "RJ (12.11%) and BA (12.16%) run about 2.7x São Paulo's late rate (4.49%).",
+  "route": "The same São Paulo sellers are 4.66% late inside SP but 14.17% to RJ, while RJ → RJ is 4.77%. Interstate: 8.09% vs in-state 4.52%.",
+  "review": "Late orders average 2.27 vs 4.29 on time, and 62.4% get a negative review vs 9.27%. 2-seller orders score 2.89 even though only 1.07% are late.",
+  "segment": "Only 2,801 customers are repeat buyers. 13,782 lapsed high-value one-timers spent R$ 4.24M.",
+  "freq": "97.0% of customers ordered once. Only 1.26% ordered again within 90 days (excluding same-day split checkouts)."
+ },
+ "tiers": [
+  {
+   "revenue_tier": "gold",
+   "n_sellers": 304,
+   "total_revenue": 5937166.15,
+   "pct_of_revenue": 37.47,
+   "pct_of_sellers": 9.82,
+   "late_rate_pct": 6.61,
+   "n_at_risk": 13,
+   "n_insufficient_history": 2
+  },
+  {
+   "revenue_tier": "platinum",
+   "n_sellers": 50,
+   "total_revenue": 5108502.07,
+   "pct_of_revenue": 32.24,
+   "pct_of_sellers": 1.62,
+   "late_rate_pct": 7.15,
+   "n_at_risk": 0,
+   "n_insufficient_history": 0
+  },
+  {
+   "revenue_tier": "silver",
+   "n_sellers": 1191,
+   "total_revenue": 4246882.56,
+   "pct_of_revenue": 26.81,
+   "pct_of_sellers": 38.48,
+   "late_rate_pct": 6.48,
+   "n_at_risk": 71,
+   "n_insufficient_history": 144
+  },
+  {
+   "revenue_tier": "bronze",
+   "n_sellers": 1550,
+   "total_revenue": 551002.46,
+   "pct_of_revenue": 3.48,
+   "pct_of_sellers": 50.08,
+   "late_rate_pct": 5.86,
+   "n_at_risk": 27,
+   "n_insufficient_history": 1183
+  }
+ ],
+ "risk": [
+  {
+   "risk_status": "healthy",
+   "n_sellers": 1655,
+   "pct_of_sellers": 53.47,
+   "pct_of_revenue": 92.66,
+   "late_rate_pct": 6.35,
+   "avg_review_weighted": 4.12
+  },
+  {
+   "risk_status": "insufficient_history",
+   "n_sellers": 1329,
+   "pct_of_sellers": 42.94,
+   "pct_of_revenue": 4.23,
+   "late_rate_pct": 7.16,
+   "avg_review_weighted": 4.08
+  },
+  {
+   "risk_status": "at_risk",
+   "n_sellers": 111,
+   "pct_of_sellers": 3.59,
+   "pct_of_revenue": 3.11,
+   "late_rate_pct": 23.55,
+   "avg_review_weighted": 3.18
+  }
+ ],
+ "activation": [
+  {
+   "delivered_orders_band": "0",
+   "n_sellers": 125,
+   "pct_of_sellers": 4.04,
+   "pct_of_revenue": 0.22
+  },
+  {
+   "delivered_orders_band": "1",
+   "n_sellers": 535,
+   "pct_of_sellers": 17.29,
+   "pct_of_revenue": 1.05
+  },
+  {
+   "delivered_orders_band": "2-4",
+   "n_sellers": 669,
+   "pct_of_sellers": 21.62,
+   "pct_of_revenue": 2.96
+  },
+  {
+   "delivered_orders_band": "5-19",
+   "n_sellers": 962,
+   "pct_of_sellers": 31.08,
+   "pct_of_revenue": 13.53
+  },
+  {
+   "delivered_orders_band": "20-99",
+   "n_sellers": 594,
+   "pct_of_sellers": 19.19,
+   "pct_of_revenue": 30.14
+  },
+  {
+   "delivered_orders_band": "100+",
+   "n_sellers": 210,
+   "pct_of_sellers": 6.79,
+   "pct_of_revenue": 52.1
+  }
+ ],
+ "states": [
+  {
+   "customer_state": "SP",
+   "n_orders": 41746,
+   "pct_late": 4.49,
+   "avg_review_score": 4.17
+  },
+  {
+   "customer_state": "RJ",
+   "n_orders": 12852,
+   "pct_late": 12.11,
+   "avg_review_score": 3.88
+  },
+  {
+   "customer_state": "MG",
+   "n_orders": 11635,
+   "pct_late": 4.57,
+   "avg_review_score": 4.14
+  },
+  {
+   "customer_state": "RS",
+   "n_orders": 5466,
+   "pct_late": 6.08,
+   "avg_review_score": 4.13
+  },
+  {
+   "customer_state": "PR",
+   "n_orders": 5045,
+   "pct_late": 4.04,
+   "avg_review_score": 4.18
+  },
+  {
+   "customer_state": "SC",
+   "n_orders": 3637,
+   "pct_late": 8.21,
+   "avg_review_score": 4.07
+  },
+  {
+   "customer_state": "BA",
+   "n_orders": 3380,
+   "pct_late": 12.16,
+   "avg_review_score": 3.86
+  },
+  {
+   "customer_state": "DF",
+   "n_orders": 2140,
+   "pct_late": 5.67,
+   "avg_review_score": 4.06
+  },
+  {
+   "customer_state": "ES",
+   "n_orders": 2033,
+   "pct_late": 10.73,
+   "avg_review_score": 4.04
+  },
+  {
+   "customer_state": "GO",
+   "n_orders": 2020,
+   "pct_late": 6.54,
+   "avg_review_score": 4.04
+  }
+ ],
+ "routes": [
+  {
+   "route": "SP -> SP",
+   "delivered_orders": 30651,
+   "pct_late": 4.66
+  },
+  {
+   "route": "SP -> PR",
+   "delivered_orders": 3110,
+   "pct_late": 4.44
+  },
+  {
+   "route": "SP -> MG",
+   "delivered_orders": 7413,
+   "pct_late": 5.29
+  },
+  {
+   "route": "SP -> RS",
+   "delivered_orders": 3580,
+   "pct_late": 6.65
+  },
+  {
+   "route": "SP -> SC",
+   "delivered_orders": 2323,
+   "pct_late": 9.56
+  },
+  {
+   "route": "SP -> ES",
+   "delivered_orders": 1458,
+   "pct_late": 12.35
+  },
+  {
+   "route": "SP -> BA",
+   "delivered_orders": 2303,
+   "pct_late": 12.9
+  },
+  {
+   "route": "SP -> RJ",
+   "delivered_orders": 8128,
+   "pct_late": 14.17
+  },
+  {
+   "route": "RJ -> RJ",
+   "delivered_orders": 944,
+   "pct_late": 4.77
+  }
+ ],
+ "reviews": {
+  "on_time": {
+   "delivery": "on time",
+   "n_orders": 89451,
+   "avg_review_score": 4.29,
+   "pct_negative_review": 9.27
+  },
+  "late": {
+   "delivery": "late",
+   "n_orders": 6381,
+   "avg_review_score": 2.27,
+   "pct_negative_review": 62.4
+  }
+ },
+ "segments": [
+  {
+   "customer_segment": "recent_one_time",
+   "n_customers": 36141,
+   "pct_customers": 38.71,
+   "total_spend": 5937383.95,
+   "avg_spend": 164.28,
+   "avg_recency_days": 90.0,
+   "avg_orders": 1.0
+  },
+  {
+   "customer_segment": "lost",
+   "n_customers": 22570,
+   "pct_customers": 24.18,
+   "total_spend": 1640877.65,
+   "avg_spend": 72.7,
+   "avg_recency_days": 395.0,
+   "avg_orders": 1.0
+  },
+  {
+   "customer_segment": "cooling_one_time",
+   "n_customers": 18064,
+   "pct_customers": 19.35,
+   "total_spend": 2735830.98,
+   "avg_spend": 151.45,
+   "avg_recency_days": 219.0,
+   "avg_orders": 1.0
+  },
+  {
+   "customer_segment": "lapsed_high_value",
+   "n_customers": 13782,
+   "pct_customers": 14.76,
+   "total_spend": 4241493.71,
+   "avg_spend": 307.76,
+   "avg_recency_days": 393.0,
+   "avg_orders": 1.0
+  },
+  {
+   "customer_segment": "champions",
+   "n_customers": 1201,
+   "pct_customers": 1.29,
+   "total_spend": 387635.55,
+   "avg_spend": 322.76,
+   "avg_recency_days": 88.0,
+   "avg_orders": 2.15
+  },
+  {
+   "customer_segment": "at_risk",
+   "n_customers": 992,
+   "pct_customers": 1.06,
+   "total_spend": 292592.95,
+   "avg_spend": 294.95,
+   "avg_recency_days": 381.0,
+   "avg_orders": 2.08
+  },
+  {
+   "customer_segment": "loyal",
+   "n_customers": 608,
+   "pct_customers": 0.65,
+   "total_spend": 183958.96,
+   "avg_spend": 302.56,
+   "avg_recency_days": 216.0,
+   "avg_orders": 2.09
+  }
+ ],
+ "freq": {
+  "once": 97.0,
+  "repeat": 3.0
+ },
+ "n_sellers": 3095,
+ "generated": "2026-12-05"
+}
