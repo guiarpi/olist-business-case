@@ -1,0 +1,8 @@
+customer_segment,n_customers,pct_customers,total_spend,avg_spend,avg_recency_days,avg_orders
+recent_one_time,36141,38.71,5937383.95,164.28,90.0,1.0
+lost,22570,24.18,1640877.65,72.7,395.0,1.0
+cooling_one_time,18064,19.35,2735830.98,151.45,219.0,1.0
+lapsed_high_value,13782,14.76,4241493.71,307.76,393.0,1.0
+champions,1201,1.29,387635.55,322.76,88.0,2.15
+at_risk,992,1.06,292592.95,294.95,381.0,2.08
+loyal,608,0.65,183958.96,302.56,216.0,2.09
