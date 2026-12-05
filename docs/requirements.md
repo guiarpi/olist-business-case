@@ -21,54 +21,72 @@ about it.
 5. What does the customer base look like through an RFM (recency, frequency,
    monetary) lens, and what does that imply about retention vs. acquisition
    priorities?
+6. How many sellers ever build a real track record on the platform? (Added
+   after the audit described below showed that 43% of sellers have too few
+   deliveries to judge.)
 
 ## Analytical approach
 
-All analysis runs directly against the `mart_orders`, `mart_seller_performance`,
-and `mart_customer_segments` tables produced by
-[`olist-data-platform`](https://github.com/guiarpi/olist-data-platform) — no
-new data modeling happens in this repo, only SQL analysis on top of the
-existing marts. Every number in the executive summary and deck traces back
-to a query in `sql/`.
+All analysis runs against the `mart_orders`, `mart_seller_performance` and
+`mart_customer_segments` tables produced by
+[`olist-data-platform`](https://github.com/guiarpi/olist-data-platform). No new
+data modelling happens in this repo, only SQL on top of the marts. The one
+exception is the route analysis in `sql/03`, which reads seller location per
+order from the platform's staging views, because an order can have several
+sellers and the order mart carries none. `scripts/run_analysis.py` runs every
+query and writes `results/README.md`; every number in the summary, deck and
+dashboard traces to a table there.
 
 Method, per question:
 - **Revenue concentration**: group sellers by `revenue_tier`, compute % of
   total revenue by tier; separately rank sellers by revenue and check what
   share of revenue the top 20% and top 5% (by seller count) generate.
-- **At-risk sellers**: compare `is_at_risk = true` vs `false` sellers on
-  revenue share, average late-delivery rate, and average review score.
-- **Late delivery drivers**: cross late-delivery rate against customer
-  state, seller state, and number of distinct sellers on the order
-  (single- vs multi-seller orders).
+- **Seller risk**: compare `risk_status` groups (at_risk / healthy /
+  insufficient_history) on revenue share, late rate and review score. Rates
+  are order-weighted, never averages of per-seller averages.
+- **Late delivery drivers**: cross late rate against customer state, the
+  seller-state → customer-state route, and the number of distinct sellers on
+  the order.
+- **Seller activation**: distribution of delivered orders per seller, by the
+  quarter the seller joined, to separate "new" from "never activated".
 - **Review score impact**: compare average review score and % negative
   reviews (score ≤ 2) between on-time and late orders, directly.
 - **RFM segmentation**: read the segment distribution from
-  `mart_customer_segments` and check the frequency distribution
-  specifically, since a highly repeat-heavy or one-time-heavy customer base
-  changes what "loyalty" even means for this business.
+  `mart_customer_segments`, the frequency distribution, second-order
+  conversion within 90 days, and whether a bad first review lowers it.
 
 ## Assumptions and caveats
 
 - **Static historical dataset (2016–2018)**. All findings describe what
   happened in that window; no claim is made about current Olist operations
   or whether these dynamics still hold today.
-- **A data quality bug was found and fixed during this analysis**: the
-  `mart_seller_performance` model had a cartesian-join bug inflating seller
-  revenue by roughly 2000x, and `mart_customer_segments` had an inverted RFM
-  scoring direction that mislabeled "champions" as the *lowest*-spending
-  customers. Both were fixed at the source in `olist-data-platform` before
-  any number in this analysis was finalized — see that repo's commit
-  history for the fix and the regression tests added to prevent recurrence.
-  This is disclosed here deliberately: a real analyst catches this kind of
-  thing before publishing a recommendation deck, not after.
+- **Data quality issues were found and fixed at the source, in two rounds.**
+  1. While building this analysis, two bugs in `olist-data-platform`:
+     - a cartesian join inflated seller revenue ~2000x
+     - an inverted RFM scoring labelled the *lowest* spenders "champions"
+  2. A later audit of the whole portfolio found four more:
+     - same-day deliveries were counted late (late rate 8.11% → 6.77%)
+     - the at-risk flag judged sellers on 1–3 orders (545 → 111 at-risk sellers)
+     - RFM segments were assigned arbitrarily because 97% of customers tie on
+       frequency, and changed between rebuilds
+     - in this repo, `sql/04` put 125 sellers with *no* deliveries into the
+       "50%+ late" bucket, so the headline "250 chronically late sellers" was wrong
+
+  Every number here now comes from the corrected marts. The platform README lists
+  each fix and the test that guards it. Disclosed deliberately: an analyst should
+  catch this before a recommendation goes out, and say so when they do.
 - **`review_score` reflects the most recent review per order** where an
-  order received more than one (handled upstream in
-  `int_orders_enriched`/`int_seller_performance`).
+  order received more than one, chosen deterministically (`int_order_reviews`
+  upstream).
+- **Late = delivered on a calendar day after the estimated delivery date.**
+  Customers see a date, not a time, so same-day delivery counts as on time.
+- **No causal claims.** Comparisons (e.g. late vs on-time reviews, routes) are
+  descriptive. A review can also be written before a late parcel arrives.
+- **Multi-seller orders have a single delivery date** in the source, so a late
+  second parcel may not be visible.
 - **97% of customers in this dataset placed exactly one order** (see
   `sql/05_customer_segments.sql`). This is a structural fact about the
-  dataset, not a modeling choice — it materially limits how much the
-  "frequency" dimension of RFM can discriminate between customers, and it
-  shapes the acquisition-vs-retention recommendation in the executive
-  summary.
+  dataset, not a modelling choice. It is why the platform's segments split
+  repeat from one-time buyers first instead of scoring frequency in quintiles.
 - Currency values are in Brazilian Real (BRL), the dataset's native
   currency, shown unconverted throughout.
