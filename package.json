@@ -1,0 +1,17 @@
+{
+  "name": "olist-business-case",
+  "private": true,
+  "description": "Build tooling for the findings deck and executive summary",
+  "scripts": {
+    "deck": "node scripts/build_deck.js",
+    "summary": "node scripts/build_summary.js",
+    "build": "npm run deck && npm run summary"
+  },
+  "dependencies": {
+    "docx": "9.16.2",
+    "pptxgenjs": "4.0.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
