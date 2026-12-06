@@ -1,0 +1,4 @@
+risk_status,n_sellers,pct_of_sellers,pct_of_revenue,late_rate_pct,avg_review_weighted
+healthy,1655,53.47,92.66,6.35,4.12
+insufficient_history,1329,42.94,4.23,7.16,4.08
+at_risk,111,3.59,3.11,23.55,3.18

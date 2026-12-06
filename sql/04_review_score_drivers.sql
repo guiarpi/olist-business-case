@@ -1,37 +1,41 @@
--- Business question: how much does late delivery actually hurt review
--- scores? Worth fixing, or noise?
+-- Business question: how much does late delivery hurt review scores? And is
+-- the damage concentrated in a few chronically late sellers?
 --
--- Result: it's not noise. On-time orders average a 4.29 review score with
--- a 9.22% negative-review rate (score <= 2). Late orders average 2.57 --
--- nearly two full points lower -- with a 54.05% negative-review rate,
--- roughly 5.9x higher. Late delivery is very plausibly the single largest
--- lever on review score of anything measured in this analysis.
+-- Result: late delivery is the strongest driver of review score measured here.
+--   On time: 4.29 avg, 9.27% negative (score <= 2). Late: 2.27 avg, 62.40%
+--   negative, 6.7x the on-time negative rate.
+--   But chronically late sellers are rare once sample size is respected: 97
+--   sellers run 50%+ late, and only 6 of them have 5+ deliveries. Earlier
+--   versions of this analysis counted 250 such sellers. Half had no delivered
+--   orders at all and were bucketed as 50%+ by mistake, and same-day
+--   deliveries were counted late.
 
 select
-    is_late_delivery,
-    count(*)                                                     as n_orders,
-    round(avg(review_score), 2)                                  as avg_review_score,
-    round(100.0 * sum(case when is_negative_review then 1 else 0 end)
-          / count(*), 2)                                          as pct_negative_review
+    case when is_late_delivery then 'late' else 'on time' end    as delivery,
+    count(*)                                                      as n_orders,
+    round(avg(review_score), 2)                                   as avg_review_score,
+    round(100.0 * count(*) filter (where is_negative_review) / count(*), 2) as pct_negative_review
 from main_marts.mart_orders
-where is_delivered = true and review_score is not null
-group by 1;
+where is_delivered and review_score is not null
+group by 1
+order by 1 desc;
 
--- Same relationship, cut by seller-level late-delivery rate rather than
--- order-level lateness -- confirms it's not just one bad order dragging a
--- seller's average down; sellers who are chronically late average much
--- worse reviews across their whole book of business.
+-- Sellers bucketed by their own late rate. Sellers with no delivered orders
+-- get their own bucket (their late rate is undefined, not 50%+), and the
+-- count with >= 5 deliveries shows how many rates rest on a real sample.
 select
     case
-        when late_delivery_pct = 0 then '0%'
-        when late_delivery_pct < 10 then '0-10%'
-        when late_delivery_pct < 25 then '10-25%'
-        when late_delivery_pct < 50 then '25-50%'
+        when late_delivery_pct is null then 'no deliveries'
+        when late_delivery_pct = 0     then '0%'
+        when late_delivery_pct < 10    then '0-10%'
+        when late_delivery_pct < 25    then '10-25%'
+        when late_delivery_pct < 50    then '25-50%'
         else '50%+'
-    end as seller_late_bucket,
-    count(*)                          as n_sellers,
-    round(sum(gross_revenue), 2)      as revenue,
-    round(avg(avg_review_score), 2)   as avg_review_score
+    end                                                                as seller_late_bucket,
+    count(*)                                                           as n_sellers,
+    count(*) filter (where delivered_orders >= 5)                      as n_sellers_5plus_deliveries,
+    round(sum(gross_revenue), 2)                                       as revenue,
+    round(100.0 * sum(gross_revenue) / sum(sum(gross_revenue)) over (), 2) as pct_of_revenue
 from main_marts.mart_seller_performance
 group by 1
-order by min(late_delivery_pct);
+order by min(coalesce(late_delivery_pct, -1));

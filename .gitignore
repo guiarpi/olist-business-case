@@ -4,3 +4,4 @@ __pycache__/
 *.pdf
 slide-*.jpg
 page-*.jpg
+node_modules/
