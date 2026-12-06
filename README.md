@@ -1,3 +1,5 @@
+**Part 3 of 6 in the [Olist data portfolio](https://guiarpi.github.io/olist-portfolio/)** · [Platform](https://github.com/guiarpi/olist-data-platform) → [Governance](https://github.com/guiarpi/olist-data-governance) → **Business case** → [Product analytics](https://github.com/guiarpi/olist-product-analytics) → Power BI (in progress) → [Overview](https://guiarpi.github.io/olist-portfolio/)
+
 # olist-business-case
 
 A consulting-style case study: advising Olist, a Brazilian e-commerce marketplace,
@@ -69,6 +71,10 @@ olist-business-case/
 ```
 
 ## Interactive dashboard
+
+**[Open the live dashboard](https://guiarpi.github.io/olist-business-case/deck/dashboard.html)**
+
+[![Dashboard preview: KPI cards, revenue by seller tier and seller activation](docs/img/dashboard.png)](https://guiarpi.github.io/olist-business-case/deck/dashboard.html)
 
 `deck/dashboard.html` is one file with Chart.js inlined. It needs no server, no
 install and no internet connection: download it and open it in a browser.
@@ -150,13 +156,19 @@ mart contracts and business rules in CI, so issues like these fail the build.
   activated seller).
 - CI that reruns the analysis on the platform's sample data and fails if documents
   drift from the SQL output.
-- Publish the dashboard on GitHub Pages.
 
 ## Olist portfolio
 
-| Repo | What it is |
-|---|---|
-| [olist-data-platform](https://github.com/guiarpi/olist-data-platform) | ELT pipeline and dbt project (DuckDB) that builds the marts |
-| [olist-data-governance](https://github.com/guiarpi/olist-data-governance) | Data contracts, generated dictionary, quality scorecard, LGPD privacy notes |
-| **olist-business-case** | This repo: the seller growth case study |
-| [olist-product-analytics](https://github.com/guiarpi/olist-product-analytics) | Customer segmentation, cohorts, A/B test design, geography notebooks |
+| Part | Repo | What it is |
+|---|---|---|
+| 1 | [olist-data-platform](https://github.com/guiarpi/olist-data-platform) | ELT pipeline and dbt project (DuckDB) that builds the marts |
+| 2 | [olist-data-governance](https://github.com/guiarpi/olist-data-governance) | Data contracts enforced in CI, generated dictionary, quality scorecard, LGPD privacy notes |
+| 3 | **olist-business-case** (this repo) | Seller growth case study: SQL, deck, executive summary, [live dashboard](https://guiarpi.github.io/olist-business-case/deck/dashboard.html) |
+| 4 | [olist-product-analytics](https://github.com/guiarpi/olist-product-analytics) | Segmentation, engagement, A/B test design, regional delivery |
+| 5 | Power BI dashboard | Power BI dashboard on the same marts (in progress) |
+| 6 | [olist-portfolio](https://github.com/guiarpi/olist-portfolio) | [Landing page](https://guiarpi.github.io/olist-portfolio/): how the projects connect and what they found |
+
+## License
+
+Code: MIT (see [LICENSE](LICENSE)). The Olist dataset and data derived from it are under the dataset's license,
+[CC BY-NC-SA 4.0](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
